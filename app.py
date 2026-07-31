@@ -24,7 +24,7 @@ def split_chunks(text, chunk_size=1000, overlap=200):
 
 def get_embedding(text):
     result = client.models.embed_content(
-        model="gemini-embedding-001",
+        model="gemini-embedding-2",
         contents=text
     )
     return np.array(result.embeddings[0].values, dtype=np.float32)
@@ -56,7 +56,7 @@ def ask(question, chunks, index, top_k=3):
 # UI
 # ============================================================
 
-st.title("📄 Chat with your PDF")
+st.title("Chat with your PDF")
 st.write("Upload a PDF and ask questions about it.")
 
 uploaded_file = st.file_uploader("Choose a PDF", type="pdf")
@@ -74,7 +74,7 @@ if uploaded_file:
         st.session_state.history = []
 
     for message in st.session_state.history:
-        st.chat_message(message["role"]).write(message["content"]) # Não entendi a função desse for, essa é a parte que reescreve toda a conversa no recarregamento da tela?
+        st.chat_message(message["role"]).write(message["content"])
 
     question = st.chat_input("Ask something about the PDF...")
 
